@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob Sponge - CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            font-size: 14px; /* Toutes les tailles de police légèrement réduites (16px -> 14px) */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Harmonisation écran : le texte « small » (cartes, expériences) prend
+           la même taille que le texte courant, comme à l'impression */
+        .text-sm {
+            font-size: 0.92rem;
+        }
+
+        /* ===== A4 print layout (CV conçu pour le PDF) ===== */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Pas de version mobile : layout desktop figé */
+            body {
+                min-width: 0;
+            }
+
+            /* ===== Compression verticale : tenir en 3 pages A4 (!important pour surpasser Tailwind CDN) ===== */
+            h1 {
+                font-size: 1.8rem !important;
+                margin-bottom: 0.2rem !important;
+            }
+
+            h2 {
+                font-size: 1.2rem !important;
+                margin-top: 0 !important;
+            }
+
+            h2.mb-6 {
+                margin-bottom: 0.35rem !important;
+            }
+
+            h3 {
+                font-size: 0.95rem !important;
+                margin-bottom: 0.2rem !important;
+            }
+
+            body {
+                font-size: 0.92rem !important;
+            }
+
+            .text-3xl {
+                font-size: 1.8rem !important;
+            }
+
+            .text-2xl {
+                font-size: 1.2rem !important;
+            }
+
+            .text-lg {
+                font-size: 1.02rem !important;
+            }
+
+            .text-sm {
+                font-size: 0.92rem !important;
+            }
+
+            .text-xs {
+                font-size: 0.65rem !important;
+            }
+
+            .mb-10 {
+                margin-bottom: 0.45rem !important;
+            }
+
+            .mb-7 {
+                margin-bottom: 0.6rem !important;
+            }
+
+            .mb-6 {
+                margin-bottom: 0.5rem !important;
+            }
+
+            .mb-5 {
+                margin-bottom: 0.4rem !important;
+            }
+
+            .mb-4 {
+                margin-bottom: 0.35rem !important;
+            }
+
+            .mb-3 {
+                margin-bottom: 0.25rem !important;
+            }
+
+            .mb-2 {
+                margin-bottom: 0.2rem !important;
+            }
+
+            .mb-1 {
+                margin-bottom: 0.12rem !important;
+            }
+
+            .pb-10 {
+                padding-bottom: 0.6rem !important;
+            }
+
+            .pt-4 {
+                padding-top: 0.3rem !important;
+            }
+
+            .pt-3 {
+                padding-top: 0.25rem !important;
+            }
+
+            .mt-7 {
+                margin-top: 0.6rem !important;
+            }
+
+            .mt-6 {
+                margin-top: 0.55rem !important;
+            }
+
+            .mt-5 {
+                margin-top: 0.5rem !important;
+            }
+
+            .mt-4 {
+                margin-top: 0.3rem !important;
+            }
+
+            .mt-2 {
+                margin-top: 0.25rem !important;
+            }
+
+            .gap-8 {
+                gap: 0.9rem !important;
+            }
+
+            .gap-6 {
+                gap: 0.65rem !important;
+            }
+
+            .gap-4 {
+                gap: 0.45rem !important;
+            }
+
+            .gap-3 {
+                gap: 0.35rem !important;
+            }
+
+            .gap-2 {
+                gap: 0.25rem !important;
+            }
+
+            .gap-1
+
+            .5 {
+            gap: 0.25rem !important;
+        }
+            .gap-1 {
+                gap: 0.15rem !important;
+            }
+
+            .py-4 {
+                padding-top: 0.4rem !important;
+                padding-bottom: 0.4rem !important;
+            }
+
+            .py-3 {
+                padding-top: 0.35rem !important;
+                padding-bottom: 0.35rem !important;
+            }
+
+            .px-5 {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+
+            .px-4 {
+                padding-left: 0.65rem !important;
+                padding-right: 0.65rem !important;
+            }
+
+            .px-2
+
+            .5 {
+            padding-left: 0.45rem !important;
+            padding-right: 0.45rem !important;
+        }
+            .px-2 {
+                padding-left: 0.4rem !important;
+                padding-right: 0.4rem !important;
+            }
+
+            .py-0
+
+            .5 {
+            padding-top: 0.12rem !important;
+            padding-bottom: 0.12rem !important;
+        }
+            .space-y-4 > * + * {
+                margin-top: 0.45rem !important;
+            }
+
+            /* Plus d'espace entre le texte Mein Profil et les 3 cartes Stärken */
+            div[aria-label="Stärken"] {
+                margin-top: 0.9rem !important;
+            }
+
+            /* Bloc Ergebnis : un peu d'air avant et après */
+            .ergebnis-box {
+                margin-top: 0.5rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            .leading-relaxed {
+                line-height: 1.26 !important;
+            }
+
+            .rounded-lg, .rounded-xl, .rounded-2xl {
+                break-inside: avoid !important;
+            }
+
+            .grid {
+                row-gap: 0.3rem !important;
+            }
+
+            /* Cartes Kernkompetenzen : padding vertical réduit pour gagner de la place */
+            section[aria-labelledby="kernkompetenzen-title"] .grid > div,
+            section[aria-labelledby="kernkompetenzen-title"] > div > div.grid > div {
+                padding-top: 0.5rem !important;
+                padding-bottom: 0.5rem !important;
+            }
+
+            section[aria-labelledby="kernkompetenzen-title"] h3 {
+                font-size: 0.65rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            section[aria-labelledby="sonstiges-title"] h3 {
+                font-size: 0.65rem !important;
+                margin-bottom: 0 !important;
+            }
+
+            section[aria-labelledby="sonstiges-title"] .grid > div {
+                padding-top: 0.5rem !important;
+                padding-bottom: 0.5rem !important;
+            }
+
+            /* Lignes de competences : rythme serre, adapte aux jauges a 4 cercles */
+            section[aria-labelledby="kernkompetenzen-title"] .grid > div > div:last-child > div {
+                padding-top: 0.5mm !important;
+                padding-bottom: 0.5mm !important;
+            }
+
+            /* Les pastilles de la legende ne doivent pas etre etirees */
+            section[aria-labelledby="kernkompetenzen-title"] .grid span,
+            section[aria-labelledby="kernkompetenzen-title"] .mt-3 span {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+            }
+
+            /* Cartes Stärken : padding réduit (le texte a grandi) */
+            div[aria-label="Stärken"] > article {
+                padding-top: 0.45rem !important;
+                padding-bottom: 0.45rem !important;
+            }
+
+            div[aria-label="Stärken"] .mb-4 {
+                margin-bottom: 0.3rem !important;
+            }
+
+            div[aria-label="Stärken"] h3 {
+                margin-bottom: 0.25rem !important;
+            }
+
+            section[aria-labelledby="kernkompetenzen-title"] .mb-7 {
+                margin-bottom: 0.35rem !important;
+            }
+
+            /* Espace entre les experiences professionnelles (resserre) */
+            ol li.pb-10 {
+                padding-bottom: 0.7rem !important;
+            }
+
+            /* Expériences : sections internes (STAR, Tech Stack) plus aérées */
+            ol li .mt-4 {
+                margin-top: 0.45rem !important;
+            }
+
+            ol li section[aria-label] {
+                padding-top: 0.55rem !important;
+            }
+
+            /* Cartes d'expérience : un peu plus d'air en haut/bas */
+            ol li > div.rounded-2xl {
+                padding-top: 0.4rem !important;
+                padding-bottom: 0.4rem !important;
+            }
+
+            /* ============================================================
+               Pagination imposee :
+                 page 1 -> se termine sur la 1re experience (Eigenprojekt)
+                 page 2 -> commence sur la 2e experience (Inventage AG)
+                 page 3 -> commence sur Kernkompetenzen
+               padding-top plutot que margin-top : Chrome ignore les marges
+               en debut de page, le padding est donc necessaire pour l'espacement.
+               ============================================================ */
+
+            /* Page 2 : debut sur la 3e experience (Filea Sarl). La page 1 se termine
+               donc sur la 2e experience (Inventage AG). */
+            ol li:nth-child(3) {
+                break-before: page !important;
+                page-break-before: always !important;
+                padding-top: 0.675rem !important;
+            }
+
+            /* Compenser : le cercle de la timeline de cette experience doit suivre le
+               meme decalage que le titre pour rester aligne */
+            ol li:nth-child(3) > span.absolute {
+                top: calc(0.5rem + 0.675rem) !important;
+            }
+
+            /* La 2e experience enchaine maintenant sur la page 1 : pas de decalage */
+            ol li:nth-child(2) {
+                padding-top: 0 !important;
+            }
+
+            ol li:nth-child(2) > span.absolute {
+                top: 0.5rem !important;
+            }
+
+            /* Page 3 : la section Kernkompetenzen enchaine desormais apres le
+               bloc Weiterbildung/Selbststudium, qui occupe le haut de page.
+               Plus de saut force ici. */
+            #kernkompetenzen-section {
+                break-before: auto !important;
+                page-break-before: auto !important;
+                padding-top: 0 !important;
+            }
+
+            /* Ausbildung enchaine desormais sur la page 3 : plus de saut force */
+            #ausbildung-section {
+                padding-top: 0 !important;
+                break-before: auto !important;
+                page-break-before: auto !important;
+            }
+
+            /* Sections normales : pas de saut force */
+            section:has(> h2) {
+                break-before: auto;
+            }
+
+            /* =============================================================
+               Espacement vertical uniforme sur les trois pages.
+               Le header est exclu. Seule la variable --gap-extra est a
+               modifier : elle pilote l'ensemble du document.
+               Chaque valeur reprend l'espacement d'origine plus l'increment,
+               donc --gap-extra: 0 restitue le design d'origine.
+               ============================================================= */
+            :root {
+                --gap-extra: 1.75pt;
+            }
+
+            /* ---------- Ecart titre / contenu : uniforme sur les 5 sections ---------- */
+
+            #profil-section h2,
+            #erfahrung-section h2,
+            #ausbildung-section h2,
+            #kernkompetenzen-title,
+            section[aria-labelledby="sonstiges-title"] h2 {
+                margin-bottom: calc(0.35rem + var(--gap-extra)) !important;
+            }
+
+            /* Kernkompetenzen : l'ecart venait d'un mt-2 sur le paragraphe ;
+               on le neutralise pour que le titre gere seul l'espacement. */
+            #kernkompetenzen-section .mb-7 > p.mt-2 {
+                margin-top: 0 !important;
+            }
+
+            /* ---------- Page 1 : profil, Starken, 1re et 2e experiences ---------- */
+
+            #profil-section .space-y-4 > * + * {
+                margin-top: calc(0.45rem + var(--gap-extra)) !important;
+            }
+
+            div[aria-label="Stärken"] {
+                margin-top: calc(0.9rem + var(--gap-extra)) !important;
+            }
+
+            div[aria-label="Stärken"] > article {
+                padding-top: calc(0.45rem + var(--gap-extra)) !important;
+                padding-bottom: calc(0.45rem + var(--gap-extra)) !important;
+            }
+
+            /* ---------- Pages 1 et 2 : experiences ---------- */
+
+            #erfahrung-section ol li.pb-10 {
+                padding-bottom: calc(0.6rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li section[aria-label] {
+                padding-top: calc(0.55rem + var(--gap-extra)) !important;
+                margin-top: calc(0.45rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li .mt-4 {
+                margin-top: calc(0.45rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li .mb-3 {
+                margin-bottom: calc(0.25rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li .mb-2 {
+                margin-bottom: calc(0.2rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li .mb-1 {
+                margin-bottom: calc(0.12rem + var(--gap-extra)) !important;
+            }
+
+            #erfahrung-section ol li .ergebnis-box {
+                margin-top: calc(0.5rem + var(--gap-extra)) !important;
+                margin-bottom: calc(0.5rem + var(--gap-extra)) !important;
+            }
+
+            /* La tech stack se decale d'un bloc : l'espace supplementaire se
+               place AVANT les badges, qui restent ainsi groupes ensemble. */
+            #erfahrung-section .exp-techstack {
+                padding-top: var(--gap-extra) !important;
+            }
+
+            /* ---------- Page 2 : Ausbildung ---------- */
+
+            #ausbildung-section div.py-4 {
+                padding-top: calc(0.4rem + var(--gap-extra)) !important;
+                padding-bottom: calc(0.4rem + var(--gap-extra)) !important;
+            }
+
+            /* La 1re ligne "Keycloak IAM Course" utilise first:pt-0 : on lui
+               rend cet etat, sinon l'ecart sous le titre Ausbildung est double. */
+            #ausbildung-section div.py-4:first-child {
+                padding-top: 0 !important;
+            }
+
+            /* ---------- Page 3 : Kernkompetenzen et Sonstiges ---------- */
+
+            #kernkompetenzen-section .grid {
+                row-gap: calc(0.3rem + var(--gap-extra)) !important;
+            }
+
+            #kernkompetenzen-section .grid > div {
+                padding-top: calc(0.5rem + var(--gap-extra)) !important;
+                padding-bottom: calc(0.5rem + var(--gap-extra)) !important;
+            }
+
+            #kernkompetenzen-section .grid > div > div:last-child > div {
+                padding-top: calc(0.5mm + var(--gap-extra)) !important;
+                padding-bottom: calc(0.5mm + var(--gap-extra)) !important;
+            }
+
+            #kernkompetenzen-section h3 {
+                margin-bottom: var(--gap-extra) !important;
+            }
+
+            section[aria-labelledby="sonstiges-title"] .grid {
+                row-gap: calc(0.3rem + var(--gap-extra)) !important;
+            }
+
+            section[aria-labelledby="sonstiges-title"] .grid > div {
+                padding-top: calc(0.5rem + var(--gap-extra)) !important;
+                padding-bottom: calc(0.5rem + var(--gap-extra)) !important;
+            }
+
+            section[aria-labelledby="sonstiges-title"] h3 {
+                margin-bottom: var(--gap-extra) !important;
+            }
+
+
+            /* ============================================================
+               Page 3 : Weiterbildung/Kurse puis Selbststudium, empiles
+               sur toute la largeur, en tete de page, puis Kernkompetenzen
+               et Sonstiges.
+               ============================================================ */
+            .ausbildung-page3 {
+                break-before: page !important;
+                page-break-before: always !important;
+                padding-top: 0.675rem !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Weiterbildung & Kurse puis Selbststudium : empiles, chacun sur
+               toute la largeur, comme Diplome & Zertifikate */
+            .ausbildung-page3 {
+                width: 100% !important;
+            }
+
+            .ausbildung-page3 > div {
+                width: 100% !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Diplome & Zertifikate : pleine largeur de page */
+            #ausbildung-section .ausbildung-diplome {
+                width: 100% !important;
+            }
+
+            /* La section ne forme plus qu'un seul titre : ses trois titres
+               principaux (Diplome, Weiterbildung, Selbststudium) se paginent
+               librement, sans saut force interne autre que celui du bloc page 3. */
+            #ausbildung-section {
+                break-inside: auto !important;
+            }
+
+            /* Éviter les coupures disgracieuses */
+            h1, h2, h3 {
+                break-after: avoid;
+            }
+
+            .rounded-lg,
+            .rounded-xl,
+            div.py-4,
+            article {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ============================================================
+           Etiquette « Ab sofort verfügbar » : vignette posee sur la ligne du nom.
+           Visible a l'ecran ET dans le PDF.
+           ============================================================ */
+        .cv-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .cv-tagC-slot {
+            display: block;
+        }
+
+        /* Ecran etroit : l'etiquette repasse sous le nom */
+        @media screen and (max-width: 780px) {
+            .cv-name-row {
+                display: block;
+            }
+
+            .cv-tagC-slot {
+                margin-top: 0.3rem;
+            }
+        }
+
+        @media print {
+            /* Sur le papier, pas de point qui clignote */
+            .cv-tag .animate-pulse {
+                animation: none !important;
+            }
+        }
+
+        /* Titre de la transition professionnelle : force sur une seule ligne */
+        .role-title-nowrap {
+            white-space: nowrap;
+            letter-spacing: -0.01em;
+        }
+
+        @media print {
+            /* Meme taille de police que les autres experiences professionnelles */
+            .role-title-nowrap {
+                font-size: 1.02rem !important;
+            }
+        }
+
+        /* Ecran etroit : on rend le retour a la ligne pour ne rien casser */
+        @media screen and (max-width: 1100px) {
+            .role-title-nowrap {
+                white-space: normal;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+<!-- Header -->
+<header class="bg-[#0d5cff] text-white">
+    <div class="mx-auto px-[6mm] pt-[2.5mm] pb-[2mm]">
+        <div class="flex items-center justify-between gap-8">
+            <div class="flex-1">
+                <!-- Etiquette « Ab sofort verfügbar » : vignette sur la ligne du nom -->
+                <div class="cv-name-row">
+                    <h1 class="text-3xl font-bold mb-1">Bob Sponge</h1>
+                    <div class="cv-tagC-slot">
+                        <div class="cv-tag relative flex w-max items-center gap-[0.35rem] rounded-[4px] border border-[#d2e4ff] bg-white py-[0.18rem] pl-[0.75rem] pr-[0.6rem] text-[0.65rem] font-semibold uppercase tracking-[0.09em] text-[#0043cf] shadow-lg -rotate-[5deg]"
+                             style="clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));">
+                            <span class="absolute left-[0.25rem] top-1/2 h-[4px] w-[4px] -translate-y-1/2 rounded-full border border-[#7ba9ff]"></span>
+                            <span class="h-[5px] w-[5px] shrink-0 animate-pulse rounded-full bg-[#0d5cff]"></span>
+                            <span class="whitespace-nowrap">Ab sofort verf&uuml;gbar</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-lg text-[#a9c8ff] font-medium mb-4">Senior Full-Stack Software Engineer</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#eaf2ff]">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#7ba9ff]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        </svg>
+                        <span>sponge.bob@blue.com</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#7ba9ff]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>
+                        </svg>
+                        <span>+41 79 111 22 33</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#7ba9ff]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>Bikini-Bucht 12, 1234 Unterwassergrund</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#7ba9ff]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 2v3"/>
+                            <path d="M16 2v3"/>
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                        <span>02.03.1986 (40 Jahre alt)</span>
+                    </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-[#0d5cff] flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[#eaf2ff]">
+                    <svg class="w-4 h-4 text-[#7ba9ff]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/>
+                        <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/>
+                        <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/>
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    <span class="font-medium text-[#a9c8ff]">Sprachen:</span>
+                    <span>Französisch - Muttersprache</span>
+                    <span class="text-[#4d89ff]">•</span>
+                    <span>Deutsch - C1</span>
+                    <span class="text-[#4d89ff]">•</span>
+                    <span>English - C1</span>
+                </div>
+            </div>
+            <div class="shrink-0">
+                <div class="relative">
+                    <div class="absolute -inset-1.5 rounded-full border-2 border-dashed border-[#7ba9ff]/70"></div>
+                    <img src="Profilbild.png" alt="Portrait von Bob Sponge"
+                         class="relative w-36 h-36 rounded-full object-cover border-4 border-[#d2e4ff]/90 shadow-xl">
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="mx-auto px-[6mm] pt-[1mm] pb-[3mm]">
+
+    <!-- Mein Profil -->
+    <section id="profil-section" class="mb-10">
+        <h2 class="text-2xl font-bold text-[#0043cf] mb-6">Mein Profil</h2>
+        <div class="text-gray-700 leading-relaxed space-y-4">
+            <p>Mit mir an der Seite heisst für Ihr Team: über zehn Jahre Erfahrung mit Bank- und Medizindaten, übersetzt
+                in sichere Lösungen. Der bewusste Einsatz von KI macht mich zum 10x-Engineer – schnell, präzise und in
+                einem Tempo, das motiviert statt überfordert.</p>
+            <p>Ich verspreche kein Wissen über alles, sondern die Freude, alles zu lernen. Neue Technologien und
+                Fachbereiche gehören für mich zum Alltag eines Software-Engineers, der nie stillsteht.</p>
+            <!-- Stärken -->
+            <div class="mt-16 grid grid-cols-3 gap-0" aria-label="Stärken">
+                <article class="relative border border-[#d2e4ff] bg-[#eaf2ff]/60 p-5 rounded-l-2xl border-r-0">
+                    <span class="absolute left-5 top-0 h-1.5 w-10 rounded-b-full bg-[#0d5cff]"></span>
+                    <div class="mb-4 flex items-center justify-between pt-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Verstehen</span>
+                        <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/>
+                            <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>
+                            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>
+                        </svg>
+                    </div>
+                    <h3 class="mb-2 font-semibold text-gray-900">End-to-End Ownership</h3>
+                    <p class="text-sm leading-relaxed text-gray-700">Die ganze Strecke lieben: von der Bedarfsanalyse
+                        bis zum produktiven Release – eigenverantwortlich und mit dem Ziel, dass am Ende alle stolz
+                        sind.</p>
+                </article>
+                <article class="relative border border-[#d2e4ff] bg-white p-5 border-r-0">
+                    <span class="absolute left-5 top-0 h-1.5 w-10 rounded-b-full bg-[#4d89ff]"></span>
+                    <div class="mb-4 flex items-center justify-between pt-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Übersetzen</span>
+                        <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="13" height="7" x="8" y="3" rx="1"/>
+                            <path d="m2 9 3 3-3 3"/>
+                            <rect width="13" height="7" x="8" y="14" rx="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="mb-2 font-semibold text-gray-900">Business &amp; Tech</h3>
+                    <p class="text-sm leading-relaxed text-gray-700">Ich übersetze zwischen Fachwelt und Technik, bis
+                        beide sich verstehen. So werden aus komplexen Anforderungen Lösungen, die überzeugen.</p>
+                </article>
+                <article class="relative border border-[#d2e4ff] bg-[#eaf2ff]/60 p-5 rounded-r-2xl">
+                    <span class="absolute left-5 top-0 h-1.5 w-10 rounded-b-full bg-[#0d5cff]"></span>
+                    <div class="mb-4 flex items-center justify-between pt-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Gemeinsam liefern</span>
+                        <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/>
+                        </svg>
+                    </div>
+                    <h3 class="mb-2 font-semibold text-gray-900">Teamdynamik &amp; Kommunikation</h3>
+                    <p class="text-sm leading-relaxed text-gray-700">In kleinen Teams entsteht meine beste Energie:
+                        offene Worte, ehrlicher Respekt und ein gemeinsames Ziel. So wird Liefern effektiv und
+                        motivierend.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berufserfahrung -->
+    <section id="erfahrung-section" class="mb-10">
+        <h2 class="text-2xl font-bold text-[#0043cf] mb-6">Berufserfahrung</h2>
+        <ol class="relative border-l-2 border-[#a9c8ff]">
+            <li class="relative pl-8 pb-10"><span
+                    class="absolute -left-[10px] top-[21px] h-5 w-5 rounded-full bg-[#0d5cff] ring-4 ring-[#d2e4ff]"></span>
+                <div class="rounded-2xl bg-[#eaf2ff] border border-[#d2e4ff] px-5 py-4">
+                    <div class="flex items-center justify-between gap-1 mb-3">
+                        <div><h3 class="role-title-nowrap text-lg font-semibold text-gray-900">Berufliche Transformation – AI-Driven Senior Full-Stack Software Engineer</h3>
+                            <p class="text-[#0043cf] font-medium">Eigenprojekt</p></div>
+                        <span class="text-sm text-[#0043cf] font-semibold text-right">Februar 2026<br>voraussichtlich Januar 2027</span>
+                    </div>
+                    <section class="mt-4 border-t border-[#0d5cff] pt-4"
+                             aria-label="Projektwirkung nach STAR-Methode">
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                Ausgangslage &amp; Ziel</p>
+                                <p class="leading-relaxed text-gray-700">Wiederkehrende Herausforderungen von
+                                    Immobilienagenturen bei der Qualifizierung von Interessenten identifiziert. Ziel ist
+                                    ein SaaS-MVP, das Kaufinteressierte und Agenturen gezielter zusammenbringt.</p>
+                            </div>
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">Mein
+                                Beitrag</p>
+                                <p class="leading-relaxed text-gray-700">Agenturen befragt und das Geschäftsmodell
+                                    validiert, das Onboarding umgesetzt und den Buyer-Bereich für Suchprofile nahezu
+                                    fertiggestellt.</p></div>
+                        </div>
+                        <div class="ergebnis-box relative overflow-hidden rounded-xl border border-[#d2e4ff] bg-[#eaf2ff] px-4 py-3">
+                            <span class="absolute inset-y-0 left-0 w-1 bg-[#0d5cff]" aria-hidden="true"></span>
+                            <div class="flex gap-3">
+                                <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#0043cf]" aria-hidden="true"
+                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M12 16v5"/>
+                                    <path d="M16 14.639V21"/>
+                                    <path d="M20 10.656V21"/>
+                                    <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                                    <path d="M4 18.463V21"/>
+                                    <path d="M8 14.656V21"/>
+                                </svg>
+                                <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                    Ergebnis</p>
+                                    <p class="text-sm leading-relaxed text-gray-700"><strong
+                                            class="font-semibold text-gray-900">Validiertes Geschäftsmodell und weit
+                                        fortgeschrittenes MVP.</strong> Als Nächstes: Lead-Definition für Agenturen,
+                                        Backoffice-Funktionen und Markteinführung.</p></div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="exp-techstack mt-4"><p class="text-xs font-semibold uppercase tracking-wider text-[#0043cf] mb-2">
+                        Tech
+                        Stack</p>
+                        <div class="flex flex-wrap gap-2"><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Java 21</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Boot</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Security</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Testing</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Svelte / SvelteKit</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Keycloak</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">RESTful APIs</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Liquibase</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">jOOQ</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Docker</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spec-Driven Development</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Prompt Engineering</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Product & Feature Definition</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Domain-Driven Design</span><span
+                                class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Clean Architecture</span>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li class="relative pl-8 pb-10"><span
+                    class="absolute -left-[6px] top-2 h-3 w-3 rounded-full bg-white border-2 border-[#7ba9ff]"></span>
+                <div class="flex items-center justify-between gap-1 mb-3">
+                    <div><h3 class="text-lg font-semibold text-gray-900">Senior Full-Stack Software Engineer</h3>
+                        <p class="text-[#0043cf] font-medium">Inventage AG</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">Juli 2021 – Januar 2026 | Zürich</span>
+                </div>
+                <section class="mt-4 border-t border-[#0d5cff] pt-4" aria-label="Projektwirkung nach STAR-Methode">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                            Ausgangslage &amp; Ziel</p>
+                            <p class="leading-relaxed text-gray-700">hypomat.ch sollte für den digitalen
+                                Hypothekenabschluss modernisiert und für die Glarner und Freiburger Kantonalbank
+                                weiterentwickelt werden.</p></div>
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">Mein
+                            Beitrag</p>
+                            <p class="leading-relaxed text-gray-700">Die Full-Stack-Umsetzung der neuen Plattform über
+                                zwei Jahre mitgestaltet, einen Angular-Chatbot für das Onboarding realisiert sowie
+                                Bank-, Pricing- und Security-Integrationen umgesetzt.</p></div>
+                    </div>
+                    <div class="ergebnis-box relative overflow-hidden rounded-xl border border-[#d2e4ff] bg-[#eaf2ff] px-4 py-3">
+                        <span class="absolute inset-y-0 left-0 w-1 bg-[#0d5cff]" aria-hidden="true"></span>
+                        <div class="flex gap-3">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#0043cf]" aria-hidden="true"
+                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M12 16v5"/>
+                                <path d="M16 14.639V21"/>
+                                <path d="M20 10.656V21"/>
+                                <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                                <path d="M4 18.463V21"/>
+                                <path d="M8 14.656V21"/>
+                            </svg>
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                Ergebnis</p>
+                                <p class="text-sm leading-relaxed text-gray-700"><strong
+                                        class="font-semibold text-gray-900">Produktiver Einsatz bei zwei
+                                    Kantonalbanken.</strong> Nach dem Relaunch stieg bei der Glarner Kantonalbank die
+                                    Zahl abgeschlossener Hypotheken.</p></div>
+                        </div>
+                    </div>
+                </section>
+                <div class="exp-techstack mt-4"><p class="text-xs font-semibold uppercase tracking-wider text-[#0043cf] mb-2">Tech
+                    Stack</p>
+                    <div class="flex flex-wrap gap-2"><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Java 17/21</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Apache Wicket</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Angular19</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Keycloak</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">OpenID Connect</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">RESTful APIs</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">OpenAPI / Swagger UI</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">WildFly</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">MS SQL Server</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Liquibase</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Hibernate</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Docker</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Jenkins</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Maven</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Aspose.Words</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">SpotBugs</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">PMD</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Testcontainers</span>
+                    </div>
+                </div>
+            </li>
+            <li class="relative pl-8 pb-10"><span
+                    class="absolute -left-[6px] top-2 h-3 w-3 rounded-full bg-white border-2 border-[#7ba9ff]"></span>
+                <div class="flex items-center justify-between gap-1 mb-3">
+                    <div><h3 class="text-lg font-semibold text-gray-900">Senior Full-Stack Software Engineer</h3>
+                        <p class="text-[#0043cf] font-medium">Filea Sàrl</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">Oktober 2025 – 3 Wochen unbezahlt bei Inventage AG | Remote</span>
+                </div>
+                <section class="mt-4 border-t border-[#0d5cff] pt-4" aria-label="Projektwirkung nach STAR-Methode">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                            Ausgangslage &amp; Ziel</p>
+                            <p class="leading-relaxed text-gray-700">Für die Bearbeitung von Kundenanfragen in
+                                der Immobilienverwaltung fehlte eine zentrale, praxistaugliche Lösung.</p></div>
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">Mein
+                            Beitrag</p>
+                            <p class="leading-relaxed text-gray-700">Die Anwendung in drei Wochen end-to-end realisiert:
+                                Spezifikation, Architektur, UX, Entwicklung, Tests, Security, Deployment und
+                                Betrieb.</p></div>
+                    </div>
+                    <div class="ergebnis-box relative overflow-hidden rounded-xl border border-[#d2e4ff] bg-[#eaf2ff] px-4 py-3">
+                        <span class="absolute inset-y-0 left-0 w-1 bg-[#0d5cff]" aria-hidden="true"></span>
+                        <div class="flex gap-3">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#0043cf]" aria-hidden="true"
+                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M12 16v5"/>
+                                <path d="M16 14.639V21"/>
+                                <path d="M20 10.656V21"/>
+                                <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                                <path d="M4 18.463V21"/>
+                                <path d="M8 14.656V21"/>
+                            </svg>
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                Ergebnis</p>
+                                <p class="text-sm leading-relaxed text-gray-700"><strong
+                                        class="font-semibold text-gray-900">Termingerechte
+                                    Lieferung.</strong> Die CRM-Anwendung reduziert den manuellen Aufwand bei
+                                    Kundenanfragen deutlich.</p></div>
+                        </div>
+                    </div>
+                </section>
+                <div class="exp-techstack mt-4"><p class="text-xs font-semibold uppercase tracking-wider text-[#0043cf] mb-2">Tech
+                    Stack</p>
+                    <div class="flex flex-wrap gap-2"><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Java 21</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Boot</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Security</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Testing</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Svelte / SvelteKit</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">TypeScript</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Tailwind CSS</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Shadcn UI</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Keycloak</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">PostgreSQL</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">jOOQ</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Liquibase</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Docker</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Traefik</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Maven</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Bun</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">JUnit</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Mockito</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">PI Coding Agent</span>
+                    </div>
+                </div>
+            </li>
+            <li class="relative pl-8 pb-10"><span
+                    class="absolute -left-[6px] top-2 h-3 w-3 rounded-full bg-white border-2 border-[#7ba9ff]"></span>
+                <div class="flex items-center justify-between gap-1 mb-3">
+                    <div><h3 class="text-lg font-semibold text-gray-900">Full-Stack Software Engineer</h3>
+                        <p class="text-[#0043cf] font-medium">Arpage AG</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">August 2014 – Juni 2021 | Küsnacht</span>
+                </div>
+                <section class="mt-4 border-t border-[#0d5cff] pt-4" aria-label="Highlights nach STAR-Methode">
+                    <!-- Highlight 1 -->
+                    <h4 class="mb-2 text-sm font-bold text-[#0043cf]"><span class="uppercase tracking-wider">Highlight 1</span>
+                        &ndash; Monolith zu Modulith &amp; REST-APIs f&uuml;r die &Auml;rztekasse</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                            Ausgangslage &amp; Ziel</p>
+                            <p class="leading-relaxed text-gray-700">Die nationale Impfplattform meineimpfungen.ch war
+                                ein Monolith. F&uuml;r weiteres Wachstum brauchte sie eine modulare Architektur und
+                                REST-APIs f&uuml;r die &Auml;rztekasse.</p></div>
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">Mein
+                            Beitrag</p>
+                            <p class="leading-relaxed text-gray-700">Ich habe den Umbau zum Modulith mitgestaltet und die
+                                REST-APIs entwickelt, &uuml;ber die die &Auml;rztekasse heute angebunden ist.</p></div>
+                    </div>
+                    <div class="ergebnis-box relative overflow-hidden rounded-xl border border-[#d2e4ff] bg-[#eaf2ff] px-4 py-3">
+                        <span class="absolute inset-y-0 left-0 w-1 bg-[#0d5cff]" aria-hidden="true"></span>
+                        <div class="flex gap-3">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#0043cf]" aria-hidden="true"
+                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M12 16v5"/>
+                                <path d="M16 14.639V21"/>
+                                <path d="M20 10.656V21"/>
+                                <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                                <path d="M4 18.463V21"/>
+                                <path d="M8 14.656V21"/>
+                            </svg>
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                Ergebnis</p>
+                                <p class="text-sm leading-relaxed text-gray-700"><strong class="font-semibold text-gray-900">Die Plattform wuchs von unter einer
+                                    auf vier Millionen dokumentierte Impfungen.</strong></p></div>
+                        </div>
+                    </div>
+
+                    <!-- Trennlinie zwischen den beiden Highlights -->
+                    <div class="my-4 border-t border-[#d2e4ff]" aria-hidden="true"></div>
+
+                    <!-- Highlight 2 -->
+                    <h4 class="mb-2 text-sm font-bold text-[#0043cf]"><span class="uppercase tracking-wider">Highlight 2</span>
+                        &ndash; Angular Web-App f&uuml;r die Impf-Triage</h4>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                            Ausgangslage &amp; Ziel</p>
+                            <p class="leading-relaxed text-gray-700">W&auml;hrend der COVID-Pandemie brauchten Impfzentren ein schnelles Werkzeug f&uuml;r die Triage.
+                                Zentren in zwei Schweizer Kantonen nutzten daf&uuml;r die Angular Web-App.</p></div>
+                        <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">Mein
+                            Beitrag</p>
+                            <p class="leading-relaxed text-gray-700">Ich habe aktiv am Frontend und vor allem am Backend mitgearbeitet, damit Impfdaten
+                                auf meineimpfungen.ch zuverl&auml;ssig gespeichert werden &ndash; auch offline.</p></div>
+                    </div>
+                    <div class="ergebnis-box relative overflow-hidden rounded-xl border border-[#d2e4ff] bg-[#eaf2ff] px-4 py-3">
+                        <span class="absolute inset-y-0 left-0 w-1 bg-[#0d5cff]" aria-hidden="true"></span>
+                        <div class="flex gap-3">
+                            <svg class="mt-0.5 h-5 w-5 shrink-0 text-[#0043cf]" aria-hidden="true"
+                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M12 16v5"/>
+                                <path d="M16 14.639V21"/>
+                                <path d="M20 10.656V21"/>
+                                <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/>
+                                <path d="M4 18.463V21"/>
+                                <path d="M8 14.656V21"/>
+                            </svg>
+                            <div><p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                                Ergebnis</p>
+                                <p class="text-sm leading-relaxed text-gray-700"><strong class="font-semibold text-gray-900">Eine Angular Web-App im Einsatz in Impfzentren zweier Schweizer Kantone.</strong>
+                                    Impfdaten werden auf meineimpfungen.ch gespeichert &ndash; auch offline.</p></div>
+                        </div>
+                    </div>
+                </section>
+                <div class="exp-techstack mt-4"><p class="text-xs font-semibold uppercase tracking-wider text-[#0043cf] mb-2">Tech
+                    Stack</p>
+                    <div class="flex flex-wrap gap-2"><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Java 8</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Boot</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Data</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring MVC</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Security</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Testing</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Spring Web Flow</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Apache Struts</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Angular2 / Angular10</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">AngularJS</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">TypeScript</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">jQuery</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">JavaServer Pages</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">FHIR</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">RESTful APIs</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">SOAP Integration</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Docker</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Kubernetes</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Google Cloud</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">MariaDB</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Liquibase</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Jenkins</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">GitLab CI</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Tomcat</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Swagger UI</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">RabbitMQ</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">SonarQube</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Gherkin</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Python Behave (Cucumber)</span><span
+                            class="px-2.5 py-0.5 rounded-full bg-[#eaf2ff] border border-[#a9c8ff] text-[#0043cf] text-xs font-medium">Selenium WebDriver</span>
+                    </div>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Ausbildung : Diplome, Weiterbildung, Selbststudium -->
+    <section id="ausbildung-section" class="mb-10">
+        <div class="ausbildung-diplome">
+            <h2 class="text-2xl font-bold text-[#0043cf] mb-6">Diplome</h2>
+            <div class="divide-y divide-[#d2e4ff]">
+                <div class="py-4 first:pt-0 flex items-center justify-between gap-1">
+                    <div><h4 class="text-base font-semibold text-gray-900">Bachelor of Science HES-SO in Software Engineering</h4>
+                        <p class="text-[#0043cf] font-medium">HES-SO</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">2009 – 2013 | Neuchâtel</span></div>
+                <div class="py-4 flex items-center justify-between gap-1">
+                    <div><h4 class="text-base font-semibold text-gray-900">Technische Berufsmatura</h4>
+                        <p class="text-[#0043cf] font-medium">CPLN</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">2008 – 2009 | Neuchâtel</span></div>
+                <div class="py-4 last:pb-0 flex items-center justify-between gap-1">
+                    <div><h4 class="text-base font-semibold text-gray-900">EFZ als Informatiker</h4>
+                        <p class="text-[#0043cf] font-medium">CPLN</p></div>
+                    <span class="text-sm text-gray-500 text-right shrink-0">2003 – 2006 | Neuchâtel</span></div>
+            </div>
+        </div>
+        <div class="ausbildung-page3">
+            <div>
+                <h2 class="text-2xl font-bold text-[#0043cf] mb-6">Weiterbildung &amp; Kurse</h2>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="py-4 first:pt-0 flex items-center justify-between gap-1">
+                        <div><h4 class="text-base font-semibold text-gray-900">Keycloak IAM Course</h4>
+                            <p class="text-[#0043cf] font-medium">Inventage AG</p></div>
+                        <span class="text-sm text-gray-500 text-right shrink-0">2025 (4 Tage)</span></div>
+                    <div class="py-4 flex items-center justify-between gap-1">
+                        <div><h4 class="text-base font-semibold text-gray-900">Eigenes Projekt mit Svelte und SvelteKit</h4>
+                            <p class="text-[#0043cf] font-medium">Inventage AG</p></div>
+                        <span class="text-sm text-gray-500 text-right shrink-0">2024 (10 Tage)</span></div>
+                    <div class="py-4 last:pb-0 flex items-center justify-between gap-1">
+                        <div><h4 class="text-base font-semibold text-gray-900">Eigenes Projekt mit Domain-Driven Design und Clean Architecture</h4>
+                            <p class="text-[#0043cf] font-medium">Inventage AG</p></div>
+                        <span class="text-sm text-gray-500 text-right shrink-0">2023 (10 Tage)</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Kernkompetenzen -->
+    <section id="kernkompetenzen-section" class="mb-10" aria-labelledby="kernkompetenzen-title">
+        <div class="mb-7"><h2 id="kernkompetenzen-title" class="text-2xl font-bold text-[#0043cf]">
+            Kernkompetenzen</h2>
+            <p class="mt-2 text-sm text-gray-600">Full-Stack Engineering mit Schwerpunkt auf AI-gestützter
+                Softwareentwicklung, Backend-Architektur und produktiver Delivery.</p>
+
+            <!-- Legende der Niveaus -->
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600"
+                 aria-label="Legende der Niveaus">
+                <span class="font-medium text-[#0043cf]">Niveau:</span>
+                <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-[2px]" aria-hidden="true"><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div></span>
+                    <span>gering</span>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-[2px]" aria-hidden="true"><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div></span>
+                    <span>erh&ouml;ht</span>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-[2px]" aria-hidden="true"><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white"></div></span>
+                    <span>hoch</span>
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <span class="flex items-center gap-[2px]" aria-hidden="true"><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div><div
+                            class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]"></div></span>
+                    <span>sehr hoch</span>
+                </span>
+            </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Frontend</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="7" height="9" x="3" y="3" rx="1"/>
+                        <rect width="7" height="5" x="14" y="3" rx="1"/>
+                        <rect width="7" height="9" x="14" y="12" rx="1"/>
+                        <rect width="7" height="5" x="3" y="16" rx="1"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">TypeScript</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Svelte / SvelteKit</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Angular</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau erhöht (2 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Tailwind CSS</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">npm / Bun</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Backend &amp; APIs</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/>
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2"/>
+                        <line x1="6" x2="6" y1="6" y2="6"/>
+                        <line x1="6" x2="6" y1="18" y2="18"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Java 21</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Spring Boot</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">RESTful APIs</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">OpenAPI / Swagger UI</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">RabbitMQ</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau erhöht (2 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Datenbanken &amp; Persistenz</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                        <path d="M3 12A9 3 0 0 0 21 12"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Hibernate / jOOQ</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">PostgreSQL</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">MS SQL Server</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">MariaDB</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Liquibase</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Cloud &amp; Infrastructure</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Docker</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Kubernetes</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau erhöht (2 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Google Cloud</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Bash Scripts</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Architecture &amp; Produkt</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Domain-Driven Design</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Clean Architecture</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Design funktionaler Software Architekturen</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Feature &amp; Product Definition</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Requirements Engineering &amp; Use Cases</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Agile / Scrum Entwicklungsmethoden</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Code Quality &amp; Methodik</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 17 2 2 4-4"/>
+                        <path d="m3 7 2 2 4-4"/>
+                        <path d="M13 6h8"/>
+                        <path d="M13 12h8"/>
+                        <path d="M13 18h8"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Clean Code</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Static Code Analysis</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Automatisierte, regressive Systemtests zur Qualitätssicherung (E2E Testing)</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Git</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Maven</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">AI &amp; Modern Engineering</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                        <path d="M20 3v4"/>
+                        <path d="M22 5h-4"/>
+                        <path d="M4 17v2"/>
+                        <path d="M5 18H3"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Prompt Engineering</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">AI Prototyping</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Spec-Driven Development</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">PI Coding Agent</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau sehr hoch (4 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">CI/CD Pipelines</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                        <path d="M15 18H9"/>
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                        <circle cx="17" cy="18" r="2"/>
+                        <circle cx="7" cy="18" r="2"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Jenkins</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">GitLab CI</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">GitHub Actions</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Security &amp; IAM</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+
+                </div>
+                <div class="divide-y divide-[#d2e4ff]">
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Keycloak / OpenID Connect / SSO</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 py-[3px]">
+                        <span class="text-xs leading-tight text-[#002f8f]">Spring Security</span>
+                        <div class="flex shrink-0 items-center gap-[2px]" role="img"
+                             aria-label="Niveau hoch (3 von 4)">
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#0d5cff] bg-[#0d5cff]">
+                            </div>
+                            <div class="h-2 w-2 rounded-full border border-[#7ba9ff] bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+    </section>
+        <!-- Selbststudium in der Freizeit -->
+    <section class="mb-10" aria-labelledby="selbststudium-title">
+        <h2 id="selbststudium-title" class="text-2xl font-bold text-[#0043cf] mb-6">Selbststudium in der Freizeit</h2>
+        <div class="grid grid-cols-2 gap-x-8 gap-y-4">
+            <div>
+                <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                    <svg class="h-4 w-4 text-[#0043cf] shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/>
+                        <path d="M12 17v4"/>
+                        <path d="M8 21h8"/>
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    </svg>
+                    YouTube
+                </p>
+                <ul class="space-y-1.5 text-sm text-gray-700">
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#0d5cff] shrink-0"></span>Architektur- &amp; KI-Trend-Videos</li>
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#0d5cff] shrink-0"></span>Konferenz-Talks</li>
+                </ul>
+            </div>
+            <div>
+                <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0043cf]">
+                    <svg class="h-4 w-4 text-[#0043cf] shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 7v14"/>
+                        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+                    </svg>
+                    Lektüre
+                </p>
+                <ul class="space-y-1.5 text-sm text-gray-700">
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#0d5cff] shrink-0"></span>Tech Blogs &amp; Artikel</li>
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#0d5cff] shrink-0"></span>&bdquo;Clean Code&ldquo; &ndash; R.&nbsp;C. Martin</li>
+                    <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#0d5cff] shrink-0"></span>&bdquo;Effective Java&ldquo; &ndash; J.&nbsp;Bloch</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sonstiges (inkl. Referenzen) -->
+    <section class="mb-4" aria-labelledby="sonstiges-title"><h2 id="sonstiges-title"
+                                                                class="text-2xl font-bold text-[#0043cf] mb-6">
+        Sonstiges</h2>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Interessen</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-700">Volleyball · Tennis · Kochen</p></div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Armee</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M9 12h6"></path><path d="M12 9v6"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-700">Rekrutenschule als Informatikpionier 2006 – 2007; alle
+                    Wiederholungskurse bis 2018 absolviert. Militärdienst vollständig erfüllt.</p></div>
+            <div class="rounded-lg border border-[#d2e4ff] bg-[#eaf2ff]/50 p-4">
+                <div class="mb-3 flex items-center justify-between gap-2"><h3
+                        class="text-xs font-bold uppercase tracking-wider text-[#0043cf]">Referenzen</h3>
+                    <svg class="h-5 w-5 text-[#0043cf]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                        <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-700">Werden auf Anfrage gerne bekannt gegeben.</p></div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

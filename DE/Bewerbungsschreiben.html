@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiativbewerbung bei Wüest Partner AG – Bob Sponge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Bleu repris du CV ===== */
+        :root {
+            --bleu-fonce: #0d5cff;   /* bleu du CV : bleu vif, tres sature */
+            --bleu-clair: #0043cf;   /* bleu plus profond : contraste sur blanc */
+            --texte: #1f2937;        /* gray-800 */
+            --texte-doux: #4b5563;   /* gray-600 */
+            --trait: #d2e4ff;        /* bleu tres pale (bordures) */
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            font-size: 11pt;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--texte);
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 296mm;   /* sous A4 : evite une page fantome, ne rogne plus rien */
+            padding: 18mm 24mm 14mm 24mm;
+            background: #fff;
+        }
+
+        /* ===== En-tete : nom a gauche (bleu), coordonnees a droite ===== */
+        .entete {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12mm;
+        }
+
+        .nom {
+            font-size: 17pt;
+            font-weight: 700;
+            color: var(--bleu-fonce);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .sous-titre {
+            margin-top: 1.5mm;
+            font-size: 9.5pt;
+            font-weight: 500;
+            color: var(--bleu-clair);
+        }
+
+        .coordonnees {
+            text-align: right;
+            font-size: 9pt;
+            line-height: 1.55;
+            color: var(--texte-doux);
+            white-space: nowrap;
+        }
+
+        /* ===== Bloc destinataire ===== */
+        .destinataire {
+            margin-top: 9mm;
+            font-size: 10.2pt;
+            line-height: 1.45;
+        }
+
+        .destinataire .entreprise {
+            font-weight: 600;
+        }
+
+        /* ===== Date ===== */
+        .date {
+            margin-top: 7mm;
+            text-align: right;
+            font-size: 10.5pt;
+            color: var(--texte-doux);
+        }
+
+        /* ===== Objet (bleu, comme dans le modele) ===== */
+        .objet {
+            margin-top: 6mm;
+            font-size: 12pt;
+            font-weight: 700;
+            color: var(--bleu-fonce);
+            padding-bottom: 2mm;
+            border-bottom: 0.6pt solid var(--trait);
+        }
+
+        /* ===== Corps ===== */
+        .anrede {
+            margin-top: 5.5mm;
+            font-size: 10.5pt;
+        }
+
+        .corps {
+            margin-top: 5mm;
+            font-size: 10.5pt;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        .corps p {
+            margin: 0 0 4.5mm 0;
+        }
+
+        .corps strong {
+            font-weight: 600;
+            color: var(--bleu-fonce);
+        }
+
+        .corps ul {
+            margin: 0 0 4.5mm 5mm;
+            padding: 0;
+        }
+
+        .corps li {
+            margin-bottom: 1.5mm;
+        }
+
+        /* ===== Formule de politesse ===== */
+        .gruss {
+            margin-top: 5mm;
+            font-size: 10.5pt;
+        }
+
+        .signature {
+            margin-top: 6mm;
+            font-size: 10.5pt;
+            font-weight: 600;
+        }
+
+        .signature .script {
+            display: block;
+            width: 42mm;
+            height: auto;
+            margin-bottom: 1mm;
+        }
+
+        .signature .ligne {
+            display: block;
+            width: 55mm;
+            border-top: 0.6pt solid var(--texte-doux);
+            margin-bottom: 1.5mm;
+        }
+
+        /* ===== Beilagen ===== */
+        .beilagen {
+            margin-top: 6mm;
+            font-size: 8.8pt;
+            color: var(--texte-doux);
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- En-tete -->
+    <header class="entete">
+        <div>
+            <div class="nom">Bob Sponge</div>
+            <div class="sous-titre">Senior Full-Stack Software Engineer</div>
+        </div>
+        <div class="coordonnees">
+            Bikini-Bucht 12<br>
+            1234 Unterwassergrund<br>
+            +41 79 111 22 33<br>
+            sponge.bob@blue.com
+        </div>
+    </header>
+
+    <!-- Destinataire -->
+    <div class="destinataire">
+        W&uuml;est Partner AG<br>
+        Bleicherweg 5<br>
+        8001 Z&uuml;rich
+    </div>
+
+    <!-- Lieu et date -->
+    <div class="date">Unterwassergrund, 24. November 2026</div>
+
+    <!-- Objet -->
+    <div class="objet">Initiativbewerbung als Senior Full-Stack Software Engineer</div>
+
+    <!-- Anrede -->
+    <div class="anrede">Sehr geehrte Damen und Herren</div>
+
+    <!-- Corps de la lettre : trois paragraphes courts (AIDA) -->
+    <div class="corps">
+        <p>Immobilien-Expertise, umfassende Daten und eigene digitale L&ouml;sungen mit KI &ndash; W&uuml;est Partner verbindet alles drei zu fundierten Entscheidungsgrundlagen und baut seine Software selbst, statt sie nur einzukaufen. <strong>Diese Verbindung von Fachwissen und eigener Technologie hat mich sofort angesprochen.</strong> Deshalb bewerbe ich mich initiativ bei Ihnen.</p>
+
+        <p><strong>F&uuml;r mich ist eine Applikation nicht einfach Code, sondern ein Produkt von A bis Z</strong> &ndash; von der ersten Idee bis zum fertigen Auftritt, der Kundschaft gewinnt. &Uuml;ber viele Jahre habe ich Anwendungen in unterschiedlichen Branchen mitgepr&auml;gt und dabei Verantwortung f&uuml;r das Ganze &uuml;bernommen, nicht nur f&uuml;r einzelne Teile. K&uuml;nstliche Intelligenz nutze ich dabei als Sparring-Partner: Sie hilft mir, L&ouml;sungen zu durchdenken &ndash; die Ergebnisse pr&uuml;fe ich kritisch, die Verantwortung bleibt bei mir.</p>
+
+        <p><strong>Mit mir gewinnen Sie einen Engineer, dessen Motto &laquo;Learn it all&raquo; statt &laquo;Know it all&raquo; ist.</strong> In Ihrem Team teile ich mein Wissen gerne, lerne ebenso gerne von anderen und &uuml;bernehme Verantwortung &ndash; f&uuml;r die Qualit&auml;t der L&ouml;sung wie f&uuml;r ein Team, das gemeinsam besser wird. Ich freue mich sehr auf Ihre Einladung zu einem pers&ouml;nlichen Gespr&auml;ch.</p>
+    </div>
+
+    <!-- Gruss -->
+    <div class="gruss">Freundliche Gr&uuml;sse</div>
+
+    <div class="signature">
+        <img class="script" src="Signatur.png" alt="Unterschrift Bob Sponge">
+        <span class="ligne"></span>
+        Bob Sponge
+    </div>
+
+</div>
+</body>
+</html>
